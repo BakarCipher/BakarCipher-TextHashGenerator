@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512 and more) instantly. A free, professional tool by BakarCipher." />
+  <meta name="author" content="Malik Abubakar Ali" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta property="og:title" content="Text Hash Generator — BakarCipher" />
+  <meta property="og:description" content="Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes instantly with live preview, dark mode, and export options." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.bakarcipher.com" />
+  <title>Text Hash Generator — BakarCipher</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <div class="navbar__inner">
+
+      <a href="https://www.bakarcipher.com" target="_blank" rel="noopener" class="navbar__brand" aria-label="BakarCipher Home">
+        <div class="navbar__logo" aria-hidden="true">
+          <span class="logo-icon">&#x2756;</span>
+          <span class="logo-shield">BC</span>
+        </div>
+        <div class="navbar__brand-text">
+          <span class="brand-name">BakarCipher</span>
+          <span class="brand-tagline">Security Tools Suite</span>
+        </div>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Module navigation">
+        <a href="#" class="nav-link nav-link--active" aria-current="page">Hash Generator</a>
+        <a href="https://www.bakarcipher.com" target="_blank" rel="noopener" class="nav-link">More Tools</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <span class="theme-icon theme-icon--dark" aria-hidden="true">🌙</span>
+          <span class="theme-icon theme-icon--light" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__inner">
+      <div class="hero__badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Live Hash Generation</span>
+      </div>
+      <h1 id="heroTitle" class="hero__title">
+        Text Hash
+        <span class="gradient-text">Generator</span>
+      </h1>
+      <p class="hero__subtitle">
+        Instantly generate MD5, SHA-1, SHA-224, SHA-256, SHA-384 &amp; SHA-512 cryptographic hashes.<br />
+        Built with Python &amp; Flask by <a href="https://www.bakarcipher.com" target="_blank" rel="noopener" class="inline-link">Malik Abubakar Ali</a>.
+      </p>
+      <div class="hero__chips" role="list" aria-label="Supported algorithms">
+        <span class="chip" role="listitem">MD5</span>
+        <span class="chip" role="listitem">SHA-1</span>
+        <span class="chip" role="listitem">SHA-224</span>
+        <span class="chip" role="listitem">SHA-256</span>
+        <span class="chip" role="listitem">SHA-384</span>
+        <span class="chip" role="listitem">SHA-512</span>
+      </div>
+    </div>
+    <div class="hero__glow" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════ -->
+  <main class="main-content" id="mainContent" role="main">
+    <div class="container">
+
+      <!-- ── INPUT PANEL ───────────────────────────── -->
+      <section class="panel panel--input" aria-labelledby="inputPanelTitle">
+        <div class="panel__header">
+          <h2 id="inputPanelTitle" class="panel__title">
+            <span class="panel__icon" aria-hidden="true">📝</span>
+            Enter Text
+          </h2>
+          <div class="panel__header-actions">
+            <label for="encodingSelect" class="select-label">Encoding</label>
+            <select id="encodingSelect" class="select" aria-label="Character encoding">
+              <option value="utf-8"  selected>UTF-8</option>
+              <option value="utf-16">UTF-16</option>
+              <option value="ascii" >ASCII</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea
+            id="inputText"
+            class="textarea"
+            placeholder="Type or paste your text here…  Hashes update as you type."
+            rows="7"
+            spellcheck="false"
+            aria-label="Input text to hash"
+            aria-describedby="textStats"
+          ></textarea>
+          <div class="textarea-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="input-footer">
+          <div class="text-stats" id="textStats" aria-live="polite" aria-atomic="true">
+            <span class="stat">
+              <span class="stat__label">Characters</span>
+              <span class="stat__value" id="charCount">0</span>
+            </span>
+            <span class="stat-divider" aria-hidden="true">·</span>
+            <span class="stat">
+              <span class="stat__label">Words</span>
+              <span class="stat__value" id="wordCount">0</span>
+            </span>
+            <span class="stat-divider" aria-hidden="true">·</span>
+            <span class="stat">
+              <span class="stat__label">Lines</span>
+              <span class="stat__value" id="lineCount">0</span>
+            </span>
+          </div>
+          <div class="input-actions">
+            <button id="clearInputBtn" class="btn btn--ghost btn--sm" aria-label="Clear input text">
+              <span aria-hidden="true">✕</span> Clear
+            </button>
+            <button id="generateBtn" class="btn btn--primary" aria-label="Generate hashes">
+              <span class="btn-spinner" id="generateSpinner" aria-hidden="true"></span>
+              <span>Generate Hash</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── HASH OUTPUT GRID ──────────────────────── -->
+      <section class="panel panel--output" aria-labelledby="outputPanelTitle">
+        <div class="panel__header">
+          <h2 id="outputPanelTitle" class="panel__title">
+            <span class="panel__icon" aria-hidden="true">🔐</span>
+            Hash Output
+          </h2>
+          <div class="panel__header-actions">
+            <button id="copyAllBtn" class="btn btn--ghost btn--sm" aria-label="Copy all hashes to clipboard" disabled>
+              <span aria-hidden="true">📋</span> Copy All
+            </button>
+            <button id="downloadTxtBtn" class="btn btn--ghost btn--sm" aria-label="Download hashes as TXT" disabled>
+              <span aria-hidden="true">⬇</span> TXT
+            </button>
+            <button id="downloadJsonBtn" class="btn btn--ghost btn--sm" aria-label="Download hashes as JSON" disabled>
+              <span aria-hidden="true">⬇</span> JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="hash-grid" id="hashGrid" role="list">
+          <!-- MD5 -->
+          <div class="hash-card" id="card-md5" role="listitem" data-algo="md5">
+            <div class="hash-card__header">
+              <div class="hash-card__algo-info">
+                <span class="algo-name">MD5</span>
+                <span class="algo-length-badge" id="len-md5" aria-label="Hash length">32 chars</span>
+              </div>
+              <div class="hash-card__actions">
+                <button class="btn-copy" data-target="digest-md5" aria-label="Copy MD5 hash" disabled>
+                  <span class="copy-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="hash-card__digest" id="digest-md5" aria-label="MD5 hash value" aria-live="polite">
+              <span class="digest-placeholder">—</span>
+            </div>
+          </div>
+
+          <!-- SHA-1 -->
+          <div class="hash-card" id="card-sha1" role="listitem" data-algo="sha1">
+            <div class="hash-card__header">
+              <div class="hash-card__algo-info">
+                <span class="algo-name">SHA-1</span>
+                <span class="algo-length-badge" id="len-sha1" aria-label="Hash length">40 chars</span>
+              </div>
+              <div class="hash-card__actions">
+                <button class="btn-copy" data-target="digest-sha1" aria-label="Copy SHA-1 hash" disabled>
+                  <span class="copy-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="hash-card__digest" id="digest-sha1" aria-label="SHA-1 hash value" aria-live="polite">
+              <span class="digest-placeholder">—</span>
+            </div>
+          </div>
+
+          <!-- SHA-224 -->
+          <div class="hash-card" id="card-sha224" role="listitem" data-algo="sha224">
+            <div class="hash-card__header">
+              <div class="hash-card__algo-info">
+                <span class="algo-name">SHA-224</span>
+                <span class="algo-length-badge" id="len-sha224" aria-label="Hash length">56 chars</span>
+              </div>
+              <div class="hash-card__actions">
+                <button class="btn-copy" data-target="digest-sha224" aria-label="Copy SHA-224 hash" disabled>
+                  <span class="copy-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="hash-card__digest" id="digest-sha224" aria-label="SHA-224 hash value" aria-live="polite">
+              <span class="digest-placeholder">—</span>
+            </div>
+          </div>
+
+          <!-- SHA-256 -->
+          <div class="hash-card hash-card--featured" id="card-sha256" role="listitem" data-algo="sha256">
+            <div class="hash-card__header">
+              <div class="hash-card__algo-info">
+                <span class="algo-name">SHA-256</span>
+                <span class="algo-length-badge" id="len-sha256" aria-label="Hash length">64 chars</span>
+                <span class="algo-badge">Recommended</span>
+              </div>
+              <div class="hash-card__actions">
+                <button class="btn-copy" data-target="digest-sha256" aria-label="Copy SHA-256 hash" disabled>
+                  <span class="copy-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="hash-card__digest" id="digest-sha256" aria-label="SHA-256 hash value" aria-live="polite">
+              <span class="digest-placeholder">—</span>
+            </div>
+          </div>
+
+          <!-- SHA-384 -->
+          <div class="hash-card" id="card-sha384" role="listitem" data-algo="sha384">
+            <div class="hash-card__header">
+              <div class="hash-card__algo-info">
+                <span class="algo-name">SHA-384</span>
+                <span class="algo-length-badge" id="len-sha384" aria-label="Hash length">96 chars</span>
+              </div>
+              <div class="hash-card__actions">
+                <button class="btn-copy" data-target="digest-sha384" aria-label="Copy SHA-384 hash" disabled>
+                  <span class="copy-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="hash-card__digest" id="digest-sha384" aria-label="SHA-384 hash value" aria-live="polite">
+              <span class="digest-placeholder">—</span>
+            </div>
+          </div>
+
+          <!-- SHA-512 -->
+          <div class="hash-card" id="card-sha512" role="listitem" data-algo="sha512">
+            <div class="hash-card__header">
+              <div class="hash-card__algo-info">
+                <span class="algo-name">SHA-512</span>
+                <span class="algo-length-badge" id="len-sha512" aria-label="Hash length">128 chars</span>
+              </div>
+              <div class="hash-card__actions">
+                <button class="btn-copy" data-target="digest-sha512" aria-label="Copy SHA-512 hash" disabled>
+                  <span class="copy-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="hash-card__digest" id="digest-sha512" aria-label="SHA-512 hash value" aria-live="polite">
+              <span class="digest-placeholder">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global toast -->
+        <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <!-- ── COMPARE PANEL ─────────────────────────── -->
+      <section class="panel panel--compare" aria-labelledby="comparePanelTitle">
+        <div class="panel__header">
+          <h2 id="comparePanelTitle" class="panel__title">
+            <span class="panel__icon" aria-hidden="true">🔎</span>
+            Compare Hash
+          </h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-field">
+            <label for="compareGenerated" class="field-label">Generated Hash</label>
+            <input
+              type="text"
+              id="compareGenerated"
+              class="field-input"
+              placeholder="Paste or auto-fill from output above…"
+              spellcheck="false"
+              aria-describedby="compareResult"
+            />
+          </div>
+
+          <div class="compare-separator" aria-hidden="true">
+            <span class="compare-vs">VS</span>
+          </div>
+
+          <div class="compare-field">
+            <label for="compareExpected" class="field-label">Expected Hash</label>
+            <input
+              type="text"
+              id="compareExpected"
+              class="field-input"
+              placeholder="Enter the expected hash value…"
+              spellcheck="false"
+              aria-describedby="compareResult"
+            />
+          </div>
+        </div>
+
+        <div class="compare-actions">
+          <button id="verifyBtn" class="btn btn--primary" aria-label="Compare hashes">
+            <span>Verify</span>
+          </button>
+          <button id="clearCompareBtn" class="btn btn--ghost btn--sm" aria-label="Clear comparison fields">
+            <span aria-hidden="true">✕</span> Clear
+          </button>
+        </div>
+
+        <div class="compare-result" id="compareResult" role="status" aria-live="polite" aria-atomic="true">
+          <div class="compare-result__inner" id="compareResultInner">
+            <span class="compare-result__icon" id="compareIcon" aria-hidden="true"></span>
+            <span class="compare-result__text" id="compareText">Enter both hashes and click Verify.</span>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__left">
+        <a href="https://www.bakarcipher.com" target="_blank" rel="noopener" class="footer__brand">
+          <span class="logo-icon" aria-hidden="true">&#x2756;</span>
+          BakarCipher
+        </a>
+        <p class="footer__copy">
+          &copy; <span id="footerYear"></span> BakarCipher. All rights reserved.
+        </p>
+      </div>
+      <div class="footer__center">
+        <p class="footer__created">
+          Crafted by <strong>BakarCipher</strong>
+        </p>
+        <p class="footer__module">Module 1 — CyberShield Toolkit</p>
+      </div>
+      <div class="footer__right">
+        <a class="footer__link" href="https://www.linkedin.com/in/bakarcipher/" target="_blank" rel="noopener noreferrer" aria-label="BakarCipher on LinkedIn (opens in a new tab)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v1.7c.7-1.1 1.9-1.9 3.6-1.9 3.1 0 4.4 1.9 4.4 5V21h-4v-6.6c0-1.5-.6-2.3-1.8-2.3S13 13 13 14.4V21H9z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <p class="footer__stack">Python · Flask · HTML5 · CSS3 · JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="/static/js/script.js" defer></script>
+</body>
+</html>
